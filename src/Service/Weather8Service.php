@@ -5,10 +5,13 @@ namespace App\Service;
 use App\Enum\City;
 
 /**
- * dummy weather service
+ * Dummy weather service for examples.
  */
 class Weather8Service
 {
+    /**
+     * @return array{temperature:int,condition:string}|null
+     */
     public function fetchWeatherData(City $city): ?array
     {
         // This is a stub. In a real application, you would call an external API.
@@ -18,7 +21,11 @@ class Weather8Service
             City::TOKYO->value => ['temperature' => 28, 'condition' => '雨'],
         ];
 
-        return $dummyData[$city->value] ?? null;
+        if (array_key_exists($city->value, $dummyData)) {
+            return $dummyData[$city->value];
+        }
+
+        return null;
     }
 
     public function convertToFahrenheit(float $celsius): float

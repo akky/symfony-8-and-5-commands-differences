@@ -9,6 +9,9 @@ use App\Enum\City;
  */
 class Weather5Service
 {
+    /**
+     * @return array{temperature:int,condition:string}|null
+     */
     public function fetchWeatherData(string $city): ?array
     {
         // This is a stub. In a real application, you would call an external API.

@@ -47,11 +47,11 @@ class Weather8Command
         $unit = '°C';
 
         if ($fahrenheit) {
-            $temperature = $this->weatherService->convertToFahrenheit(celsius: $temperature);
+            $temperature = $this->weatherService->convertToFahrenheit(celsius: (float) $temperature);
             $unit = '°F';
         }
 
-        $io->success(message: sprintf('現在の %s の天気: %s%s, %s', $city->value, $temperature, $unit, $weatherData['condition']));
+        $io->success(message: sprintf('現在の %s の天気: %s%s, %s', $city->value, $temperature, $unit, (string) $weatherData['condition']));
 
         return Command::SUCCESS;
     }

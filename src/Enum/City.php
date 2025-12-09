@@ -10,6 +10,8 @@ enum City: string
 
     /**
      * Get all city names as an array.
+     *
+     * @return string[]
      */
     public static function getNames(): array
     {
